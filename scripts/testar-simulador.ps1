@@ -1,7 +1,7 @@
 ﻿param([string]$JdkBin)
 $ErrorActionPreference = 'Stop'
-$java = if ($JdkBin) { Join-Path $JdkBin 'java.exe' } else { (Get-Command java.exe).Source }
-$javac = if ($JdkBin) { Join-Path $JdkBin 'javac.exe' } else { (Get-Command javac.exe).Source }
+$java = if ($JdkBin) { Join-Path $JdkBin 'java' } else { (Get-Command java).Source }
+$javac = if ($JdkBin) { Join-Path $JdkBin 'javac' } else { (Get-Command javac).Source }
 $source = Join-Path $PSScriptRoot '../../materiais/EstacaoMeteorologicaServer.java'
 $build = Join-Path ([IO.Path]::GetTempPath()) ('pw1-java-' + [guid]::NewGuid())
 $processo = $null
@@ -28,7 +28,7 @@ function Entrar {
 
 function Iniciar {
     $registro = Join-Path $build 'servidor.log'
-    $script:processo = Start-Process -FilePath $java -ArgumentList @('-cp', ('"' + $build + '"'), 'pw1.simuladorestacaometeorologica.EstacaoMeteorologicaServer') -PassThru -WindowStyle Hidden -RedirectStandardError $registro
+    $script:processo = Start-Process -FilePath $java -ArgumentList @('-cp', ('"' + $build + '"'), 'pw1.simuladorestacaometeorologica.EstacaoMeteorologicaServer') -PassThru -RedirectStandardError $registro
     for ($tentativa = 0; $tentativa -lt 20; $tentativa++) {
         if ($processo.HasExited) { throw (Get-Content -Raw $registro) }
         try { if ((Consultar '/aut') -ceq '-2') { return } } catch {}
