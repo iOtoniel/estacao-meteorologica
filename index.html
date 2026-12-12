@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Dashboard | Estação Meteorológica</title>
+  <link rel="icon" href="assets/estacao.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estacao.css">
+  <script defer src="node_modules/jquery/dist/jquery.min.js"></script>
+  <script defer src="js/navegacao.js"></script>
+</head>
+<body>
+  <a class="visually-hidden-focusable atalho" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="cabecalho" id="cabecalho">
+    <div class="moldura cabecalho-interno d-flex align-items-center">
+      <a class="marca d-flex align-items-center gap-2" href="#dashboard" aria-label="Estação Principal, ir ao dashboard">
+        <picture>
+          <source media="(max-width: 767px)" srcset="assets/estacao-mobile.svg">
+          <img src="assets/estacao.svg" alt="">
+        </picture>
+        <span class="d-md-none">Estação Principal</span>
+      </a>
+      <nav class="nav-desktop d-none d-md-flex align-items-center flex-grow-1" aria-label="Navegação principal">
+        <a href="#dashboard" aria-current="page">Dashboard</a>
+        <a href="#analise">Análise temporal</a>
+        <a href="#mapa">Mapa</a>
+        <a class="nav-contorno ms-auto" href="#administracao">Administração</a>
+        <a class="nav-contorno" href="#login" aria-label="Sair da prévia e abrir a tela de login">Sair</a>
+      </nav>
+      <button class="btn btn-estacao ms-auto d-md-none" id="abrir-menu" type="button" aria-haspopup="dialog" aria-controls="menu-mobile">Menu</button>
+    </div>
+  </header>
+
+  <dialog id="menu-mobile" class="menu-mobile" aria-labelledby="titulo-menu" aria-describedby="descricao-menu">
+    <h2 id="titulo-menu">Estação Principal</h2>
+    <p id="descricao-menu">Navegação</p>
+    <nav class="d-grid gap-2" aria-label="Navegação móvel">
+      <a class="btn btn-estacao text-start" href="#dashboard">Dashboard</a>
+      <a class="btn btn-estacao text-start" href="#analise">Análise temporal</a>
+      <a class="btn btn-estacao text-start" href="#mapa">Mapa</a>
+      <a class="btn btn-estacao text-start" href="#administracao">Administração</a>
+      <a class="btn btn-estacao text-start" href="#login">Tela de login</a>
+    </nav>
+    <form method="dialog">
+      <button class="btn btn-fechar mt-3" type="submit">Fechar menu</button>
+    </form>
+  </dialog>
+
+  <noscript><p class="moldura py-3 mb-0">Ative o JavaScript para navegar entre as telas da prévia.</p></noscript>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="pagina moldura" data-pagina="dashboard" aria-labelledby="titulo-dashboard">
+      <div class="titulo-pagina">
+        <div>
+          <h1 id="titulo-dashboard" tabindex="-1">Dashboard</h1>
+          <p>Estação Principal · Vitória da Conquista, BA</p>
+        </div>
+        <button class="btn btn-estacao btn-destaque" type="button" disabled>Editar dashboard</button>
+      </div>
+      <div class="faixa-status">
+        <strong>Prévia da estação</strong>
+        <span>Última leitura indisponível</span>
+        <span>10 canais analógicos · 2 digitais</span>
+        <span>Simulador ainda sem integração</span>
+      </div>
+      <div class="row g-3 g-lg-4 mb-3 mb-lg-4">
+        <div class="col-6 col-lg-3"><article class="painel painel-numero"><h2>Canal analógico a1</h2><p class="valor" aria-label="Sem leitura">—</p><p>Faixa bruta de 0 a 4095</p></article></div>
+        <div class="col-6 col-lg-3"><article class="painel painel-numero"><h2>Canal analógico a2</h2><p class="valor" aria-label="Sem leitura">—</p><p>Faixa bruta de 0 a 4095</p></article></div>
+        <div class="col-6 col-lg-3"><article class="painel painel-numero"><h2>Canal digital d1</h2><p class="valor" aria-label="Sem leitura">—</p><p>Estados brutos 0 e 1</p></article></div>
+        <div class="col-6 col-lg-3"><article class="painel painel-numero"><h2>Canal digital d2</h2><p class="valor" aria-label="Sem leitura">—</p><p>Estados brutos 0 e 1</p></article></div>
+      </div>
+      <div class="row g-3 g-lg-4 mb-3 mb-lg-4">
+        <div class="col-lg-8">
+          <article class="painel">
+            <h2>Leituras ao longo do tempo</h2>
+            <div class="area-vazia area-grafico">Sem amostras para exibir</div>
+          </article>
+        </div>
+        <div class="col-lg-4">
+          <article class="painel">
+            <h2>Leitura atual</h2>
+            <div class="area-vazia area-grafico">Aguardando integração do sensor</div>
+          </article>
+        </div>
+      </div>
+      <div class="row g-3 g-lg-4">
+        <div class="col-lg-6">
+          <article class="painel h-100">
+            <h2>Localização da estação</h2>
+            <div class="localizacao-resumo">
+              <img src="assets/mapa-referencia.png" alt="Trecho ilustrativo do mapa de Vitória da Conquista">
+              <div>
+                <strong>Estação Principal</strong>
+                <p class="mb-2">Vitória da Conquista · BA</p>
+                <a class="btn btn-estacao" href="#mapa">Ver mapa</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="painel h-100">
+            <h2>Sensores e conectividade</h2>
+            <p>12 canais previstos · status indisponível</p>
+            <a class="btn btn-estacao" href="#administracao">Gerenciar sensores</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pagina moldura" data-pagina="analise" aria-labelledby="titulo-analise" hidden>
+      <div class="titulo-pagina">
+        <div>
+          <h1 id="titulo-analise" tabindex="-1">Análise temporal</h1>
+          <p>Compare leituras e acompanhe suas tendências ao longo do tempo.</p>
+        </div>
+      </div>
+      <article class="painel mb-3 mb-lg-4">
+        <h2>Canais selecionados</h2>
+        <p>A seleção ficará disponível com a coleta de amostras.</p>
+      </article>
+      <article class="painel">
+        <h2>Leituras ao longo do tempo</h2>
+        <div class="area-vazia area-grafico">Sem histórico de leituras</div>
+      </article>
+    </section>
+
+    <section class="pagina moldura" data-pagina="mapa" aria-labelledby="titulo-mapa" hidden>
+      <div class="titulo-pagina">
+        <div>
+          <h1 id="titulo-mapa" tabindex="-1">Mapa das estações</h1>
+          <p>Localização de referência da Estação Principal.</p>
+        </div>
+      </div>
+      <div class="painel ferramentas-mapa mb-3 mb-lg-4">
+        <strong>Estação Principal</strong>
+        <span>Vitória da Conquista · BA</span>
+      </div>
+      <div class="row g-3 g-lg-4">
+        <div class="col-lg-8">
+          <figure class="mapa-ilustrativo mb-0">
+            <img src="assets/mapa-referencia.png" alt="Mapa ilustrativo de ruas de Vitória da Conquista, Bahia">
+            <figcaption>Google Maps · imagem ilustrativa do protótipo</figcaption>
+          </figure>
+        </div>
+        <div class="col-lg-4">
+          <article class="painel h-100">
+            <h2>Estação Principal</h2>
+            <p>Vitória da Conquista, Bahia</p>
+            <div class="faixa-status mb-3">Localização de referência</div>
+            <a class="btn btn-estacao" href="#administracao">Configuração da estação</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pagina moldura" data-pagina="administracao" aria-labelledby="titulo-administracao" hidden>
+      <div class="titulo-pagina">
+        <div>
+          <h1 id="titulo-administracao" tabindex="-1">Administração</h1>
+          <p>Conexão da estação, sincronização de horário e canais de aquisição.</p>
+        </div>
+      </div>
+      <article class="painel mb-3 mb-lg-4">
+        <h2>Configuração da estação</h2>
+        <dl class="row g-3 mt-1 mb-3">
+          <div class="col-12 col-md-4"><dt>Endereço HTTP local</dt><dd>http://localhost:8080</dd></div>
+          <div class="col-12 col-md-4"><dt>Servidor NTP inicial</dt><dd>0x10</dd></div>
+          <div class="col-12 col-md-4"><dt>Intervalo NTP inicial</dt><dd>60 minutos</dd></div>
+        </dl>
+        <p class="mb-0">Valores de referência da configuração inicial do simulador.</p>
+      </article>
+      <article class="painel">
+        <h2>Sensores da estação</h2>
+        <p>10 canais analógicos e 2 canais digitais. A edição de parâmetros será integrada na etapa administrativa.</p>
+        <dl class="row g-3 mb-0">
+          <div class="col-12 col-md-6"><dt>Canais analógicos</dt><dd>a1 a a10</dd></div>
+          <div class="col-12 col-md-6"><dt>Canais digitais</dt><dd>d1 e d2</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="pagina-login" data-pagina="login" aria-labelledby="titulo-login" hidden>
+      <div class="login-identidade">
+        <div class="d-flex align-items-center gap-3">
+          <img src="assets/estacao.svg" alt="">
+          <strong>ESTAÇÃO METEOROLÓGICA</strong>
+        </div>
+        <div class="login-chamada">
+          <p class="d-none d-md-block">Sua estação.<br>Cada leitura,<br>em foco.</p>
+          <p class="d-md-none">Cada leitura, em foco.</p>
+          <span class="d-none d-md-block">Monitore as leituras, compare tendências e acompanhe seus sensores.</span>
+          <span class="d-md-none">Vitória da Conquista · BA</span>
+        </div>
+        <div class="login-estacao d-none d-md-block">
+          <strong>Estação Principal</strong>
+          <span>Vitória da Conquista · BA</span>
+          <span>12 canais de aquisição</span>
+        </div>
+      </div>
+      <div class="login-acesso">
+        <div>
+          <h1 id="titulo-login" tabindex="-1">Bem-vindo de volta</h1>
+          <p>Entre para acompanhar sua estação meteorológica.</p>
+          <fieldset disabled class="campos-login">
+            <label for="usuario">Usuário</label>
+            <input class="form-control" id="usuario" placeholder="Informe seu usuário">
+            <label for="senha">Senha</label>
+            <input class="form-control" id="senha" type="password" placeholder="Informe sua senha">
+            <button class="btn btn-estacao btn-destaque w-100 text-start" type="button">Entrar</button>
+          </fieldset>
+          <a class="btn btn-estacao w-100 text-start" href="#dashboard">Abrir prévia do dashboard</a>
+          <p class="aviso-login">Prévia da interface. O acesso à estação será integrado na etapa de autenticação.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

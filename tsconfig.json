@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "none",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "rootDir": "ts",
+    "outDir": "js",
+    "noEmitOnError": true
+  },
+  "include": ["ts/**/*.ts"]
+}
