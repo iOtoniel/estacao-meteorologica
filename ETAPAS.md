@@ -14,15 +14,12 @@ estacao-meteorologica/
 │   └── estacao.css
 ├── js/
 │   └── navegacao.js           # Gerado pelo compilador TypeScript
-├── node_modules/              # Gerada por npm ci
 ├── scripts/
 │   └── testar-simulador.ps1
 ├── ts/
 │   └── navegacao.ts
 ├── .gitattributes
-├── .gitignore                 # Regras locais de exclusão
 ├── .npmrc
-├── CONTEXTO.md                # Documento local ignorado pelo Git
 ├── ETAPAS.md
 ├── README.md
 ├── index.html
