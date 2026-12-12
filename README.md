@@ -2,6 +2,35 @@
 
 Projeto de Programação para a Web I do IFBA. A versão atual inclui as telas-base e a navegação da prévia.
 
+## Estrutura do projeto
+
+```text
+estacao-meteorologica/
+├── assets/
+│   ├── estacao-mobile.svg
+│   ├── estacao.svg
+│   └── mapa-referencia.png
+├── css/
+│   └── estacao.css
+├── js/
+│   └── navegacao.js           # Gerado pelo compilador TypeScript
+├── node_modules/              # Gerada por npm ci
+├── scripts/
+│   └── testar-simulador.ps1
+├── ts/
+│   └── navegacao.ts
+├── .gitattributes
+├── .gitignore                 # Regras locais de exclusão
+├── .npmrc
+├── CONTEXTO.md                # Documento local ignorado pelo Git
+├── ETAPAS.md
+├── README.md
+├── index.html
+├── package-lock.json
+├── package.json
+└── tsconfig.json
+```
+
 ## Interface
 
 Com Node.js e npm instalados, execute na pasta `estacao-meteorologica`:

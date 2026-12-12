@@ -2,21 +2,34 @@
 
 Cada etapa começa após autorização do usuário. Ao concluí-la, registrar o que foi feito, os arquivos afetados, como verificar e o que ficou pendente. Os números dos quesitos seguem a tabela do [CONTEXTO.md](CONTEXTO.md).
 
-## Estrutura inicial
+## Estrutura do projeto
 
 ```text
-PROJETO PW1/
-├── materiais/                  # PDFs e Java originais do professor
-└── estacao-meteorologica/      # Repositório existente da aplicação
-    ├── CONTEXTO.md
-    ├── ETAPAS.md
-    ├── assets/                 # Recursos visuais
-    ├── css/                    # Estilos próprios
-    ├── ts/                     # Fontes TypeScript
-    └── js/                     # JavaScript executado pelo navegador
+estacao-meteorologica/
+├── assets/
+│   ├── estacao-mobile.svg
+│   ├── estacao.svg
+│   └── mapa-referencia.png
+├── css/
+│   └── estacao.css
+├── js/
+│   └── navegacao.js           # Gerado pelo compilador TypeScript
+├── node_modules/              # Gerada por npm ci
+├── scripts/
+│   └── testar-simulador.ps1
+├── ts/
+│   └── navegacao.ts
+├── .gitattributes
+├── .gitignore                 # Regras locais de exclusão
+├── .npmrc
+├── CONTEXTO.md                # Documento local ignorado pelo Git
+├── ETAPAS.md
+├── README.md
+├── index.html
+├── package-lock.json
+├── package.json
+└── tsconfig.json
 ```
-
-Os quatro diretórios da aplicação começam vazios. As páginas HTML poderão ficar na raiz do repositório. Diretórios vazios ficam disponíveis na pasta local e passam a integrar o Git quando receberem arquivos.
 
 ## Checklist
 
