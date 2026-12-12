@@ -40,5 +40,4 @@ Os quatro diretórios da aplicação começam vazios. As páginas HTML poderão 
 
 As instruções para abrir a interface e repetir o teste Java estão no [README.md](README.md).
 
-**Próxima etapa mediante autorização** — etapa 4, autenticação e gerenciamento da sessão.
 
