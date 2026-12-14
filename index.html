@@ -21,16 +21,18 @@
           <source media="(max-width: 767px)" srcset="assets/estacao-mobile.svg">
           <img src="assets/estacao.svg" alt="">
         </picture>
-        <span class="d-md-none">Estação Principal</span>
+        <span class="d-lg-none">Estação Principal</span>
       </a>
-      <nav class="nav-desktop d-none d-md-flex align-items-center flex-grow-1" aria-label="Navegação principal">
+      <nav class="nav-desktop d-none d-lg-flex align-items-center flex-grow-1" aria-label="Navegação principal">
         <a href="#dashboard" aria-current="page">Dashboard</a>
         <a href="#analise">Análise temporal</a>
         <a href="#mapa">Mapa</a>
+        <a href="#alarmes">Alarmes</a>
+        <a href="#metricas">Métricas e conversão</a>
         <a class="nav-contorno ms-auto" href="#administracao">Administração</a>
         <button class="btn btn-estacao" type="button" data-sair>Sair</button>
       </nav>
-      <button class="btn btn-estacao ms-auto d-md-none" id="abrir-menu" type="button" aria-haspopup="dialog" aria-controls="menu-mobile">Menu</button>
+      <button class="btn btn-estacao ms-auto d-lg-none" id="abrir-menu" type="button" aria-haspopup="dialog" aria-controls="menu-mobile">Menu</button>
     </div>
   </header>
 
@@ -41,6 +43,8 @@
       <a class="btn btn-estacao text-start" href="#dashboard">Dashboard</a>
       <a class="btn btn-estacao text-start" href="#analise">Análise temporal</a>
       <a class="btn btn-estacao text-start" href="#mapa">Mapa</a>
+      <a class="btn btn-estacao text-start" href="#alarmes">Alarmes</a>
+      <a class="btn btn-estacao text-start" href="#metricas">Métricas e conversão</a>
       <a class="btn btn-estacao text-start" href="#administracao">Administração</a>
       <button class="btn btn-estacao text-start" type="button" data-sair>Sair</button>
     </nav>
@@ -64,8 +68,12 @@
         </div>
       </div>
       <div class="faixa-status">
-        <strong>Valores brutos simulados</strong>
+        <strong>Grandezas simuladas</strong>
         <span id="estado-leituras" role="status">Nenhuma consulta realizada.</span>
+        <label class="form-check mb-0">
+          <input class="form-check-input" id="atualizacao-automatica" type="checkbox">
+          Atualização automática a cada 10 s
+        </label>
       </div>
       <div class="painel mb-3" id="editor-blocos" hidden>
         <div class="d-flex flex-wrap align-items-end gap-2">
@@ -78,16 +86,34 @@
         <p class="mb-0 mt-2" id="estado-blocos" role="status"></p>
       </div>
       <p id="sem-blocos" hidden>Nenhum bloco no painel. Use Editar blocos para adicionar.</p>
-      <div class="row g-3 g-lg-4 mb-3 mb-lg-4" id="sensores">
-        <div class="col-12 col-lg-6" data-bloco="mapa"><article class="painel h-100"><h2>Localização da estação</h2>
-            <div class="localizacao-resumo">
-              <img src="assets/mapa-referencia.png" alt="Trecho ilustrativo do mapa de Vitória da Conquista">
-              <div>
-                <strong>Estação Principal</strong>
-                <p class="mb-2">Vitória da Conquista · BA</p>
-                <a class="btn btn-estacao" href="#mapa">Ver mapa</a>
-              </div>
+      <div class="row g-3 g-lg-4 mb-3 mb-lg-4 painel-grade" id="sensores">
+        <div class="col-12 col-lg-8" data-bloco="historico">
+          <article class="painel painel-dashboard h-100">
+            <h2 id="titulo-historico-painel">Temperatura nas últimas 24 horas</h2>
+            <div class="grafico-painel">
+              <canvas id="grafico-painel" width="760" height="250" role="img" aria-label="Histórico de temperatura nas últimas 24 horas"></canvas>
+              <p id="historico-painel-vazio">Atualize as leituras para coletar amostras.</p>
             </div>
+            <a id="legenda-painel" class="legenda-painel" href="#analise">Temperatura (°C)</a>
+          </article>
+        </div>
+        <div class="col-12 col-lg-4" data-bloco="termometro">
+          <article class="painel painel-dashboard h-100">
+            <h2 id="titulo-termometro">Temperatura atual</h2>
+            <div class="termometro">
+              <canvas id="arco-termometro" width="210" height="125" aria-hidden="true"></canvas>
+              <div class="termometro-leitura"><strong id="leitura-termometro">—</strong><span id="unidade-termometro">°C</span></div>
+              <div class="termometro-limites"><span id="minimo-termometro"></span><span id="maximo-termometro"></span></div>
+            </div>
+            <p id="faixa-termometro" class="mb-0"></p>
+            <p id="estado-termometro" class="mb-0" hidden></p>
+          </article>
+        </div>
+        <div class="col-12 col-lg-6" data-bloco="mapa">
+          <article class="painel painel-dashboard h-100">
+            <h2>Localização da estação</h2>
+            <iframe class="mapa-embed mapa-painel" id="mapa-painel" title="Google Maps — localização de referência da estação" loading="lazy" allowfullscreen></iframe>
+            <a class="mapa-painel-link" href="#mapa">Ver localização</a>
           </article>
         </div>
         <div class="col-12 col-lg-6" data-bloco="administracao">
@@ -99,14 +125,20 @@
         </div>
       </div>
       <template id="modelo-sensor">
-        <div class="col-6 col-lg-3">
+        <div class="col-12 col-sm-6 col-lg-3">
           <article class="painel painel-numero">
             <h2></h2>
             <p class="valor">—</p>
-            <meter class="w-100" min="0" hidden></meter>
-            <p class="faixa-sensor"></p>
-            <p class="hora-sensor">Sem leitura</p>
-            <p class="temperatura-simulada mt-2 fw-bold" hidden></p>
+            <div class="d-flex align-items-center flex-wrap gap-1">
+              <p class="codigo-sensor"></p><p class="estado-sensor" data-estado="indisponivel">Indisponível</p>
+            </div>
+            <details class="detalhes-sensor">
+              <summary>Detalhes da leitura</summary>
+              <meter class="w-100" min="0" hidden></meter>
+              <p class="faixa-sensor"></p>
+              <p class="hora-sensor">Sem leitura</p>
+              <p class="valor-bruto"></p>
+            </details>
           </article>
         </div>
       </template>
@@ -116,75 +148,168 @@
       <div class="titulo-pagina">
         <div>
           <h1 id="titulo-analise" tabindex="-1">Análise temporal</h1>
-          <p>Compare leituras e acompanhe suas tendências ao longo do tempo.</p>
+          <p>Compare medições e identifique tendências da estação.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-estacao" type="button" data-atualizar>Atualizar leituras</button>
+          <select id="periodo-grafico" class="form-select w-auto" aria-label="Período do gráfico">
+            <option value="24">Últimas 24 horas</option>
+            <option value="6">Últimas 6 horas</option>
+            <option value="1">Última hora</option>
+          </select>
         </div>
       </div>
-      <article class="painel">
-        <h2>Leituras ao longo do tempo</h2>
-        <p>Até 30 consultas desta sessão. Atualize o Dashboard para coletar novas amostras.</p>
-        <div class="row g-3 mb-3">
-          <div class="col-sm-4">
+      <article class="painel painel-contornado mb-4">
+        <h2>Métricas selecionadas</h2>
+        <p>Selecione até duas métricas. Cada série usa uma escala identificada.</p>
+        <div class="d-flex flex-wrap gap-2" id="metricas-selecionadas">
+          <span id="metrica-principal" class="btn btn-estacao btn-destaque"></span>
+          <span id="metrica-comparacao" class="btn btn-estacao btn-destaque"></span>
+          <button id="seletor-series" class="btn btn-estacao" type="button" aria-expanded="false" aria-controls="opcoes-series">+ Selecionar métricas</button>
+        </div>
+        <div class="row g-3 mt-1" id="opcoes-series" hidden>
+          <div class="col-sm-6">
             <label for="serie-principal" class="form-label">Canal principal</label>
             <select id="serie-principal" class="form-select" data-lista-canais></select>
           </div>
-          <div class="col-sm-4">
+          <div class="col-sm-6">
             <label for="serie-comparacao" class="form-label">Comparar com</label>
-            <select id="serie-comparacao" class="form-select" data-lista-canais>
-              <option value="">Nenhum canal</option>
-            </select>
-          </div>
-          <div class="col-sm-4">
-            <label for="tipo-grafico" class="form-label">Gráfico</label>
-            <select id="tipo-grafico" class="form-select">
-              <option value="linhas">Linhas</option><option value="barras">Barras</option>
-            </select>
+            <select id="serie-comparacao" class="form-select" data-lista-canais><option value="">Nenhum canal</option></select>
           </div>
         </div>
-        <p id="legenda-grafico" role="status">Sem histórico de leituras.</p>
+      </article>
+      <article class="painel painel-contornado painel-analise">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+          <div><h2 class="mb-1">Métricas ao longo do tempo</h2><p class="small mb-0">Histórico local · leituras coletadas durante o uso</p></div>
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Tipo de gráfico">
+            <button class="btn btn-estacao" type="button" data-tipo-grafico="linhas" aria-pressed="true">Linhas</button>
+            <button class="btn btn-estacao" type="button" data-tipo-grafico="barras" aria-pressed="false">Barras</button>
+            <button class="btn btn-estacao" type="button" data-tipo-grafico="area" aria-pressed="false">Área</button>
+          </div>
+        </div>
+        <p id="legenda-grafico" class="analise-vazia" role="status">Sem histórico de leituras.</p>
         <div class="grafico-rolagem" id="grafico-rolagem" role="region" aria-label="Gráfico de leituras" tabindex="0" hidden>
-          <canvas id="grafico" width="700" height="260" role="img" aria-label="Gráfico de leituras. Os valores estão na tabela abaixo."></canvas>
+          <canvas id="grafico" width="1100" height="380" role="img" aria-label="Histórico. Os valores e unidades estão na tabela abaixo."></canvas>
         </div>
+        <div id="legendas-series" class="d-flex flex-wrap gap-3 small mt-3"></div>
+        <div id="resumos-series" class="row g-2 mt-1"></div>
         <details id="dados-grafico" class="mt-3" hidden>
-          <summary>Ver horários e valores brutos</summary>
-          <div class="table-responsive mt-2">
-            <table class="table table-sm mb-0">
-              <thead><tr><th scope="col">Horário</th><th scope="col" id="coluna-principal"></th><th scope="col" id="coluna-comparacao"></th></tr></thead>
-              <tbody id="linhas-historico"></tbody>
-            </table>
-          </div>
+          <summary>Ver horários e valores calibrados</summary>
+          <div class="table-responsive mt-2"><table class="table table-sm mb-0">
+            <thead><tr><th scope="col">Horário</th><th scope="col" id="coluna-principal"></th><th scope="col" id="coluna-comparacao"></th></tr></thead>
+            <tbody id="linhas-historico"></tbody>
+          </table></div>
         </details>
       </article>
-
     </section>
 
     <section class="pagina moldura" data-pagina="mapa" aria-labelledby="titulo-mapa" hidden>
       <div class="titulo-pagina">
         <div>
           <h1 id="titulo-mapa" tabindex="-1">Mapa das estações</h1>
-          <p>Localização de referência da Estação Principal.</p>
+          <p>Localização, conectividade e últimas medições em um só lugar.</p>
         </div>
       </div>
-      <div class="painel ferramentas-mapa mb-3 mb-lg-4">
-        <strong>Estação Principal</strong>
-        <span>Vitória da Conquista · BA</span>
+      <div class="painel painel-contornado d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <span>Estação Principal · −14,86 / −40,84</span>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-estacao" type="button" data-atualizar>Atualizar leituras</button>
+          <button class="btn btn-estacao" id="centralizar-estacao" type="button">Centralizar estação</button>
+        </div>
       </div>
-      <div class="row g-3 g-lg-4">
+      <div class="row g-3 g-lg-4 mb-4">
         <div class="col-lg-8">
-          <iframe class="mapa-embed" id="mapa-google" title="Google Maps — localização de referência da Estação Principal" data-src="https://maps.google.com/maps?q=-14.86%2C-40.84&amp;z=15&amp;output=embed" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
+          <figure class="painel painel-contornado h-100 mb-0">
+            <iframe class="mapa-embed mapa-estacoes" id="mapa-google" title="Google Maps — localização de referência da Estação Principal" data-src="https://maps.google.com/maps?q=-14.86%2C-40.84&amp;z=15&amp;output=embed" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <figcaption class="small mt-2">Localização ilustrativa do protótipo · <a href="https://www.google.com/maps/search/?api=1&amp;query=-14.86%2C-40.84" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a></figcaption>
+          </figure>
         </div>
         <div class="col-lg-4">
-          <article class="painel h-100">
-            <h2>Estação Principal</h2>
-            <p>Vitória da Conquista, Bahia</p>
-            <div class="faixa-status mb-3">Localização de referência · −14,86 / −40,84</div>
-            <p class="small">Se o mapa estiver indisponível, abra a localização diretamente no Google Maps.</p>
-            <a class="btn btn-estacao mb-2" href="https://www.google.com/maps/search/?api=1&amp;query=-14.86%2C-40.84" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
-            <a class="btn btn-estacao" href="#administracao">Configuração da estação</a>
+          <article class="painel painel-contornado h-100">
+            <h2 class="mb-1">Estação Principal</h2>
+            <p class="mb-0">Vitória da Conquista, Bahia</p>
+            <dl class="resumo-estacao mb-2">
+              <div><dt>Conectividade</dt><dd id="conectividade-mapa" class="estado-sensor" role="status">Aguardando leitura</dd></div>
+              <div><dt>Última leitura</dt><dd id="ultima-leitura-mapa">—</dd></div>
+              <div><dt id="nome-mapa-a1">Temperatura</dt><dd id="leitura-mapa-a1">—</dd></div>
+              <div><dt id="nome-mapa-a2">Umidade relativa</dt><dd id="leitura-mapa-a2">—</dd></div>
+              <div><dt id="nome-mapa-a8">Velocidade do vento</dt><dd id="leitura-mapa-a8">—</dd></div>
+              <div><dt>Sensores disponíveis</dt><dd id="disponiveis-mapa">—</dd></div>
+            </dl>
+            <a class="fw-bold text-decoration-none" href="#administracao">Configurar estação →</a>
           </article>
         </div>
       </div>
+      <dl class="painel painel-contornado row g-3 mx-0 mb-4 coordenadas-mapa">
+        <div class="col-4"><dt>Latitude</dt><dd>−14,86</dd></div>
+        <div class="col-4"><dt>Longitude</dt><dd>−40,84</dd></div>
+        <div class="col-4"><dt>Altitude ilustrativa</dt><dd>928 m</dd></div>
+      </dl>
+      <p class="aviso-metricas">Coordenadas e altitude de referência do protótipo. O mapa exige acesso à internet.</p>
     </section>
+
+    <section class="pagina moldura" data-pagina="metricas" aria-labelledby="titulo-metricas" hidden>
+      <div class="titulo-pagina">
+        <div><h1 id="titulo-metricas" tabindex="-1">Métricas meteorológicas</h1><p>Leituras instantâneas dos 12 sensores.</p></div>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-estacao" type="button" data-atualizar>Atualizar leituras</button>
+          <a class="btn btn-estacao" href="#administracao">Gerenciar sensores</a>
+        </div>
+      </div>
+      <div class="painel painel-contornado d-flex flex-wrap align-items-center gap-2 mb-4">
+        <strong>Temperatura em</strong>
+        <button class="btn btn-estacao" type="button" data-unidade="°C" aria-pressed="true">Celsius (°C)</button>
+        <button class="btn btn-estacao" type="button" data-unidade="°F" aria-pressed="false">Fahrenheit (°F)</button>
+        <button class="btn btn-estacao" type="button" data-unidade="K" aria-pressed="false">Kelvin (K)</button>
+        <label class="form-check form-switch mb-0 ms-sm-2"><input class="form-check-input" id="metricas-brutos" type="checkbox"> Valores brutos</label>
+      </div>
+      <p class="aviso-metricas">Conversões ilustrativas. Os sensores digitais indicam presença ou ausência.</p>
+      <p id="status-metricas" class="small" role="status"></p>
+      <div class="row g-3" id="grade-metricas"></div>
+    </section>
+
+    <section class="pagina moldura" data-pagina="alarmes" aria-labelledby="titulo-alarmes" hidden>
+      <div class="titulo-pagina">
+        <div><h1 id="titulo-alarmes" tabindex="-1">Alarmes customizados</h1><p>Configure limites e acompanhe os disparos da estação.</p></div>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-estacao" type="button" data-atualizar>Atualizar leituras</button>
+          <button class="btn btn-estacao btn-destaque" id="novo-alarme" type="button">+ Novo alarme</button>
+        </div>
+      </div>
+      <div class="faixa-status"><strong id="resumo-alarmes">Nenhum alarme configurado</strong><span id="status-alarmes" role="status">Regras avaliadas durante as leituras</span></div>
+      <article class="painel painel-contornado mb-4">
+        <h2>Alarmes configurados</h2>
+        <p class="vazio-alarmes" id="regras-vazias">Crie um alarme para acompanhar limites.</p>
+        <ul id="regras-alarmes" class="list-unstyled mb-0"></ul>
+      </article>
+      <article class="painel painel-contornado">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+          <h2 class="mb-0">Histórico de disparos</h2>
+          <select id="filtro-alarmes" class="form-select w-auto" aria-label="Filtrar histórico de alarmes">
+            <option value="">Todo o histórico</option><option>Disparo</option><option>Normalizado</option>
+          </select>
+        </div>
+        <div class="table-responsive"><table class="table tabela-alarmes mb-0">
+          <thead><tr><th scope="col">Data / hora</th><th scope="col">Alarme</th><th scope="col">Valor</th><th scope="col">Estado</th></tr></thead>
+          <tbody id="eventos-alarmes"></tbody>
+        </table></div>
+      </article>
+      <p class="mt-4 small">Os alarmes são locais à sessão e só são avaliados quando uma nova leitura chega.</p>
+    </section>
+
+    <dialog id="dialogo-alarme" class="menu-mobile" aria-labelledby="titulo-regra">
+      <h2 id="titulo-regra">Novo alarme</h2>
+      <form id="form-alarme" class="d-grid gap-2">
+        <label for="nome-alarme">Nome</label><input id="nome-alarme" class="form-control" required maxlength="60">
+        <label for="canal-alarme">Canal</label><select id="canal-alarme" class="form-select" data-lista-canais></select>
+        <label for="condicao-alarme">Condição</label><select id="condicao-alarme" class="form-select">
+          <option value="acima">Acima de</option><option value="abaixo">Abaixo de</option><option value="igual">Igual a</option>
+        </select>
+        <label for="limite-alarme" id="rotulo-limite-alarme">Limite</label><input id="limite-alarme" class="form-control" type="number" step="any" required>
+        <p id="erro-alarme" role="status" class="mb-0"></p>
+        <div class="d-flex gap-2"><button class="btn btn-estacao btn-destaque" type="submit">Salvar alarme</button><button class="btn btn-estacao" type="button" id="cancelar-alarme">Cancelar</button></div>
+      </form>
+    </dialog>
 
     <section class="pagina moldura" data-pagina="administracao" aria-labelledby="titulo-administracao" hidden>
       <div class="titulo-pagina">
@@ -216,6 +341,42 @@
           <p id="ajuda-configuracao" class="small"></p>
           <button id="salvar-configuracao" class="btn btn-estacao btn-destaque" type="submit">Salvar parâmetro</button>
           <p class="mb-0 mt-2" id="estado-configuracao" role="status"></p>
+        </form>
+      </article>
+      <article class="painel mb-3 mb-lg-4">
+        <h2>Sensores no painel</h2>
+        <p>Visibilidade, calibração e rótulos valem nesta sessão. A habilitação no simulador é definida na configuração acima.</p>
+        <form id="form-calibracao">
+          <div class="row g-3 mb-3 align-items-end">
+            <div class="col-sm-6">
+              <label class="form-label" for="sensor-calibracao">Canal</label>
+              <select class="form-select" id="sensor-calibracao" data-lista-canais></select>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-check mb-2"><input class="form-check-input" id="sensor-visivel" type="checkbox"> Exibir no Dashboard</label>
+            </div>
+            <div class="col-sm-6"><label class="form-label" for="sensor-nome">Nome do sensor</label><input class="form-control" id="sensor-nome" type="text" maxlength="60" required></div>
+          </div>
+          <fieldset id="calibracao-analogica" class="row g-3 mb-3">
+            <legend class="h6">Calibração analógica</legend>
+            <div class="col-sm-6"><label class="form-label" for="sensor-unidade">Unidade de medida</label><input class="form-control" id="sensor-unidade" type="text" maxlength="16" required></div>
+            <div class="col-sm-6"><label class="form-label" for="sensor-minimo">Limite mínimo</label><input class="form-control" id="sensor-minimo" type="number" step="any" required></div>
+            <div class="col-sm-6"><label class="form-label" for="sensor-maximo">Limite máximo</label><input class="form-control" id="sensor-maximo" type="number" step="any" required></div>
+            <div class="col-sm-6"><label class="form-label" for="sensor-ganho">Ganho</label><input class="form-control" id="sensor-ganho" type="number" step="any" required></div>
+            <div class="col-sm-6"><label class="form-label" for="sensor-offset">Offset</label><input class="form-control" id="sensor-offset" type="number" step="any" required></div>
+          </fieldset>
+          <fieldset id="configuracao-digital" class="row g-3 mb-3" hidden disabled>
+            <legend class="h6">Estados digitais</legend>
+            <div class="col-sm-6"><label class="form-label" for="sensor-estado-zero">Rótulo do estado 0</label><input class="form-control" id="sensor-estado-zero" type="text" maxlength="40" required></div>
+            <div class="col-sm-6"><label class="form-label" for="sensor-estado-um">Rótulo do estado 1</label><input class="form-control" id="sensor-estado-um" type="text" maxlength="40" required></div>
+            <div class="col-12"><label class="form-check"><input class="form-check-input" id="sensor-inverter" type="checkbox"> Inverter lógica de 0 e 1</label></div>
+          </fieldset>
+          <p id="previa-calibracao" class="mb-3"></p>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-estacao btn-destaque" type="submit">Salvar configuração do sensor</button>
+            <button class="btn btn-estacao" id="restaurar-calibracao" type="button">Restaurar padrão</button>
+          </div>
+          <p id="estado-calibracao" class="mt-2 mb-0" role="status"></p>
         </form>
       </article>
       <article class="painel">

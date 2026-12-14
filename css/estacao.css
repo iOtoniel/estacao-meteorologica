@@ -235,3 +235,82 @@ dd { border: 1px solid var(--borda); border-radius: 10px; color: var(--acao); fo
 .grafico-rolagem canvas { display: block; width: 100%; min-width: 540px; height: auto; }
 .controles-bloco .btn-estacao { min-height: 44px; padding-inline: 8px; font-size: 12px; }
 #sensores .painel-numero { overflow-wrap: anywhere; }
+
+.estado-sensor {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  background: #e9eff2;
+  color: #324b54;
+}
+
+.estado-sensor[data-estado="ativo"] { background: #e5f3ef; color: #146350; }
+.estado-sensor[data-estado="desabilitado"] { background: #f5eafa; color: #63317b; }
+.estado-sensor[data-estado="antigo"] { background: #fff0ca; color: #704e06; }
+
+.painel-numero { border: 1px solid var(--borda); }
+.painel-numero h2 { color: var(--texto); font-size: 16px; margin-bottom: 8px; }
+.painel-numero .codigo-sensor { color: var(--secundario); font-size: 12px; }
+
+.painel-grade .painel-numero,
+.painel-grade .painel-dashboard {
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.painel-grade .painel-numero { min-height: 154px; }
+.painel-grade .painel-numero h2 { font-size: 14px; color: var(--secundario); }
+.painel-grade .painel-numero .valor { font-size: clamp(24px, 2.5vw, 32px); }
+.painel-dashboard h2 { font-size: 16px; margin-bottom: 4px; }
+.painel-dashboard > p, .mapa-painel-link, .legenda-painel { font-size: 13px; }
+.painel-dashboard > p { margin-top: 8px; }
+.detalhes-sensor { margin-top: 8px; color: var(--secundario); font-size: 12px; }
+.grafico-painel { position: relative; }
+.grafico-painel canvas { display: block; width: 100%; height: auto; }
+.grafico-painel p { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 16px; text-align: center; }
+.legenda-painel { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; text-decoration: none; }
+.legenda-painel::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--acao); }
+.termometro { position: relative; width: min(100%, 210px); margin: 28px auto 32px; }
+.termometro canvas { display: block; width: 100%; }
+.termometro-leitura { position: absolute; inset: auto 0 24% 0; text-align: center; }
+.termometro-leitura strong, .termometro-leitura span { display: block; }
+.termometro-leitura strong { font-size: clamp(20px, 2.4vw, 30px); line-height: 1.1; overflow-wrap: anywhere; }
+.termometro-limites { display: flex; justify-content: space-between; color: var(--secundario); font-size: 12px; }
+.mapa-painel { height: 200px; border-radius: 10px; }
+.mapa-painel-link { display: inline-block; margin-top: 6px; }
+
+@media (max-width: 575px) {
+  .painel-grade .painel-numero, .painel-grade .painel-dashboard { padding: 16px; }
+}
+
+.painel-contornado, .grade-metricas .painel-numero { border: 1px solid var(--borda); }
+.painel-contornado .btn-estacao[aria-pressed="true"] { color: #fff; background: var(--acao); border-color: var(--acao); }
+.aviso-metricas { padding: 12px 16px; border-radius: 10px; color: #704e06; background: #fff2db; font-size: 13px; }
+.vazio-alarmes { padding: 36px 0; margin: 0; text-align: center; }
+.regra-alarme { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block: 10px; border-top: 1px solid var(--borda); }
+.tabela-alarmes thead th { background: var(--fundo); color: var(--secundario); font-size: 13px; }
+.tabela-alarmes td, .tabela-alarmes th { padding: 12px; border-color: var(--borda); }
+.pagina[data-pagina="metricas"], .pagina[data-pagina="alarmes"], .pagina[data-pagina="dashboard"], .cabecalho-interno { max-width: 1280px; }
+
+.pagina[data-pagina="analise"], .pagina[data-pagina="mapa"] { max-width: 1280px; }
+.mapa-estacoes { height: clamp(320px, 36vw, 460px); border-radius: 10px; border: 0; }
+.resumo-estacao > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--borda); }
+.resumo-estacao > div:last-child { border: 0; }
+.resumo-estacao dt, .resumo-estacao dd, .coordenadas-mapa dt, .coordenadas-mapa dd { margin: 0; }
+.resumo-estacao dt { color: var(--texto); font-size: inherit; font-weight: 400; }
+.resumo-estacao dd, .coordenadas-mapa dd { border: 0; color: var(--texto); padding: 0; text-align: end; }
+.resumo-estacao dd.estado-sensor { padding: 4px 8px; }
+.coordenadas-mapa dd { font-size: 18px; text-align: start; }
+.analise-vazia { display: grid; min-height: 200px; place-items: center; text-align: center; }
+.legenda-serie { display: inline-flex; align-items: center; gap: 6px; }
+.legenda-serie::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--cor-serie); }
+.resumo-serie { height: 100%; padding: 14px; border-radius: 10px; background: var(--fundo); }
+.resumo-serie p { margin: 4px 0 0; font-size: 13px; }
+
+@media (max-width: 575px) {
+  .mapa-estacoes { height: 320px; }
+  .coordenadas-mapa { padding-inline: 12px; }
+  .coordenadas-mapa dd { font-size: 15px; }
+}
