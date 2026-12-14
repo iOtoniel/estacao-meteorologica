@@ -143,33 +143,6 @@ a { color: var(--acao); }
 
 .ferramentas-mapa { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--secundario); }
 .ferramentas-mapa strong { color: var(--texto); }
-.mapa-ilustrativo {
-  display: grid;
-  width: 100%;
-  min-height: 360px;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  aspect-ratio: 1.4;
-  overflow: hidden;
-  border: 1px solid var(--acao);
-  border-radius: 16px;
-  background: var(--painel);
-}
-
-.mapa-ilustrativo img, .mapa-ilustrativo figcaption { grid-area: 1 / 1; }
-
-.mapa-ilustrativo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
-.mapa-ilustrativo figcaption {
-  align-self: end;
-  justify-self: start;
-  margin: 10px;
-  border-radius: 6px;
-  padding: 6px 10px;
-  background: var(--painel);
-  color: var(--secundario);
-  font-size: 12px;
-}
-
 dt { color: var(--secundario); font-size: 13px; margin-bottom: 6px; }
 dd { border: 1px solid var(--borda); border-radius: 10px; color: var(--acao); font-weight: 700; padding: 11px 13px; margin: 0; overflow-wrap: anywhere; }
 
@@ -235,7 +208,6 @@ dd { border: 1px solid var(--borda); border-radius: 10px; color: var(--acao); fo
   .painel-numero { min-height: 144px; }
   .painel-numero h2 { font-size: 13px; }
   .localizacao-resumo { gap: 12px; }
-  .mapa-ilustrativo { aspect-ratio: 1; }
   .pagina-login { display: block; }
   .login-identidade { padding: 20px 16px 30px; min-height: 206px; }
   .login-identidade strong { font-size: 12px; }
@@ -249,3 +221,17 @@ dd { border: 1px solid var(--borda); border-radius: 10px; color: var(--acao); fo
   .marca { font-size: 13px; }
   .painel-numero { padding-inline: 12px; }
 }
+
+.mapa-embed {
+  display: block;
+  width: 100%;
+  height: clamp(340px, 45vw, 570px);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--painel);
+}
+
+.grafico-rolagem { overflow-x: auto; }
+.grafico-rolagem canvas { display: block; width: 100%; min-width: 540px; height: auto; }
+.controles-bloco .btn-estacao { min-height: 44px; padding-inline: 8px; font-size: 12px; }
+#sensores .painel-numero { overflow-wrap: anywhere; }
