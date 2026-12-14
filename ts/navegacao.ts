@@ -33,7 +33,6 @@ let lendo = false;
 let ultimaLeitura: Date | undefined;
 let conexaoEstacao: "aguardando" | "conectada" | "parcial" | "falha" = "aguardando";
 let temporizador: number | undefined;
-let teste: number;
 
 const formulario = document.querySelector<HTMLFormElement>("#form-login")!;
 const usuario = document.querySelector<HTMLInputElement>("#usuario")!;
